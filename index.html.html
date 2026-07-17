@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R. Selvadharshini — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --surface: #121B2E;
+    --surface-2: #172238;
+    --line: #26314A;
+    --text: #E9EDF6;
+    --text-dim: #8A93AC;
+    --teal: #2DD4BF;
+    --teal-dim: #1B4F49;
+    --amber: #F0A93A;
+    --amber-dim: #4A3A19;
+    --mono: 'JetBrains Mono', monospace;
+    --disp: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--body);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--teal-dim); color:var(--teal); }
+
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:56px 56px; opacity:0.18;
+  }
+
+  .wrap{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:0 28px; }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:10; backdrop-filter:blur(10px);
+    background:rgba(11,18,32,0.85); border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:920px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-brand{ font-family:var(--mono); font-size:13px; color:var(--teal); letter-spacing:0.5px; }
+  .nav-links{ display:flex; gap:26px; list-style:none; }
+  .nav-links a{
+    color:var(--text-dim); text-decoration:none; font-size:13px; font-family:var(--mono);
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{ color:var(--teal); }
+  @media (max-width:640px){ .nav-links{ display:none; } }
+
+  /* HERO */
+  .hero{ padding:96px 0 72px; position:relative; }
+  .tag{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px;
+    color:var(--teal); border:1px solid var(--teal-dim); background:rgba(45,212,191,0.06);
+    padding:6px 12px; border-radius:3px; margin-bottom:28px;
+  }
+  .tag .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 8px var(--teal); }
+  .hero h1{
+    font-family:var(--disp); font-weight:700; font-size:clamp(36px,6vw,58px);
+    line-height:1.08; letter-spacing:-0.5px; margin-bottom:18px;
+  }
+  .hero h1 span{ color:var(--teal); }
+  .hero .role{ font-family:var(--mono); font-size:16px; color:var(--text-dim); margin-bottom:24px; }
+  .hero p.lead{ max-width:560px; color:var(--text-dim); font-size:15.5px; margin-bottom:36px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px; border-radius:3px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s;
+    border:1px solid var(--line);
+  }
+  .btn-primary{ background:var(--teal); color:#052420; border-color:var(--teal); font-weight:500; }
+  .btn-primary:hover{ background:#26bfab; }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* SCAN LINE decorative */
+  .scan-box{
+    margin-top:56px; border:1px solid var(--line); border-radius:6px; background:var(--surface);
+    padding:18px 22px; font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+    overflow:hidden; position:relative;
+  }
+  .scan-box .line1{ color:var(--teal); }
+  .scan-box .cursor{ display:inline-block; width:7px; height:13px; background:var(--teal); animation:blink 1s steps(1) infinite; vertical-align:-2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  section{ padding:64px 0; border-top:1px solid var(--line); }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:1.5px;
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  h2.section-title{
+    font-family:var(--disp); font-weight:600; font-size:28px; margin-bottom:36px;
+  }
+
+  /* ABOUT */
+  .about-text{ color:var(--text-dim); font-size:15.5px; max-width:640px; }
+
+  /* EDUCATION timeline */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .t-item{ position:relative; padding-bottom:30px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:''; position:absolute; left:-26px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .t-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline; }
+  .t-title{ font-family:var(--disp); font-weight:600; font-size:16.5px; }
+  .t-score{ font-family:var(--mono); font-size:13px; color:var(--amber); }
+  .t-sub{ color:var(--text-dim); font-size:14px; margin-top:2px; }
+  .t-year{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-top:4px; }
+
+  /* EXPERIENCE */
+  .exp-item{
+    border:1px solid var(--line); border-radius:6px; padding:20px 22px; margin-bottom:14px;
+    background:var(--surface); transition:border-color 0.2s;
+  }
+  .exp-item:hover{ border-color:var(--teal-dim); }
+  .exp-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .exp-role{ font-family:var(--disp); font-weight:600; font-size:15.5px; }
+  .exp-org{ color:var(--teal); font-size:13.5px; font-family:var(--mono); }
+  .exp-date{ font-family:var(--mono); font-size:12px; color:var(--text-dim); }
+  .exp-desc{ color:var(--text-dim); font-size:14px; }
+
+  /* PROJECTS */
+  .proj-grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+  .proj-card{
+    border:1px solid var(--line); border-radius:8px; background:var(--surface);
+    padding:24px; position:relative; overflow:hidden;
+  }
+  .proj-card::before{
+    content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--teal);
+    opacity:0.7;
+  }
+  .proj-num{ font-family:var(--mono); font-size:12px; color:var(--amber); margin-bottom:10px; }
+  .proj-title{ font-family:var(--disp); font-weight:600; font-size:18px; margin-bottom:10px; }
+  .proj-desc{ color:var(--text-dim); font-size:14.5px; margin-bottom:16px; }
+  .stack{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim); border:1px solid var(--line);
+    padding:4px 10px; border-radius:3px;
+  }
+
+  /* SKILLS - clearance bars */
+  .skills-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px 40px; }
+  @media (max-width:640px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-cat{ font-family:var(--mono); font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
+  .skill-row{ margin-bottom:14px; }
+  .skill-row-head{ display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px; }
+  .skill-row-head span:last-child{ font-family:var(--mono); color:var(--text-dim); font-size:11.5px; }
+  .skill-bar{ height:5px; background:var(--surface-2); border-radius:3px; overflow:hidden; }
+  .skill-bar i{ display:block; height:100%; background:var(--teal); border-radius:3px; }
+
+  .cert-list{ list-style:none; margin-top:8px; }
+  .cert-list li{
+    font-size:14px; color:var(--text-dim); padding:9px 0; border-bottom:1px solid var(--line);
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-list li::before{ content:'›'; color:var(--teal); font-family:var(--mono); }
+
+  /* ACHIEVEMENTS */
+  .ach-item{ display:flex; gap:14px; margin-bottom:16px; align-items:flex-start; }
+  .ach-mark{
+    font-family:var(--mono); font-size:11px; color:var(--amber); border:1px solid var(--amber-dim);
+    background:rgba(240,169,58,0.06); padding:3px 8px; border-radius:3px; white-space:nowrap; margin-top:2px;
+  }
+  .ach-text{ color:var(--text-dim); font-size:14.5px; }
+
+  /* CONTACT / FOOTER */
+  footer{ padding:56px 0 40px; text-align:center; }
+  .contact-title{ font-family:var(--disp); font-weight:600; font-size:26px; margin-bottom:14px; }
+  .contact-sub{ color:var(--text-dim); font-size:14.5px; margin-bottom:28px; }
+  .contact-links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .foot-note{ margin-top:48px; font-family:var(--mono); font-size:11.5px; color:var(--text-dim); opacity:0.6; }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">R.SELVADHARSHINI</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#education">education</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="tag"><span class="dot"></span>OPEN TO OPPORTUNITIES</div>
+    <h1>R. Selvadharshini<br><span>IT student &amp; aspiring<br>security engineer.</span></h1>
+    <div class="role">B.Tech Information Technology · V.S.B Engineering College, Karur</div>
+    <p class="lead">Building secure, offline-first systems and full-stack applications. Currently exploring cybersecurity, encrypted authentication, and cloud deployment — one project at a time.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="scan-box">
+      <div class="line1">$ whoami</div>
+      &gt; IT undergrad · Karur, Tamil Nadu · CGPA 7.90<br>
+      &gt; focus: cybersecurity, secure auth, cloud systems<br>
+      &gt; status: <span class="line1">learning</span> &amp; <span class="line1">shipping</span><span class="cursor"></span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">// 01</div>
+    <h2 class="section-title">About</h2>
+    <p class="about-text">Passionate IT student with a strong interest in cybersecurity and emerging technologies. I pick things up quickly, enjoy breaking down problems, and communicate clearly with teams. Right now I'm looking for opportunities to deepen my knowledge, support real IT operations, and contribute to a progressive organization.</p>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">// 02</div>
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-head">
+          <div class="t-title">B.Tech — Information Technology</div>
+          <div class="t-score">CGPA 7.90</div>
+        </div>
+        <div class="t-sub">V.S.B Engineering College, Karur</div>
+        <div class="t-year">2023 — 2027</div>
+      </div>
+      <div class="t-item">
+        <div class="t-head">
+          <div class="t-title">HSC — Class XII, State Board</div>
+          <div class="t-score">81.33%</div>
+        </div>
+        <div class="t-sub">Renugadevi Matric HSS, Palani</div>
+        <div class="t-year">2022 — 2023</div>
+      </div>
+      <div class="t-item">
+        <div class="t-head">
+          <div class="t-title">SSLC — Class X, State Board</div>
+          <div class="t-score">100%</div>
+        </div>
+        <div class="t-sub">Renugadevi Matric HSS, Palani</div>
+        <div class="t-year">2020 — 2021</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">// 03</div>
+    <h2 class="section-title">Internship experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div><span class="exp-role">Cloud Computing Intern</span><br><span class="exp-org">Fantasy Solution</span></div>
+        <div class="exp-date">Jan 2026</div>
+      </div>
+      <div class="exp-desc">Gained practical exposure to cloud deployment and cloud-based software and hardware integration.</div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div><span class="exp-role">Web Development Intern</span><br><span class="exp-org">Livestream Technology</span></div>
+        <div class="exp-date">Dec 2024 — Jan 2025</div>
+      </div>
+      <div class="exp-desc">Completed full-stack in-plant training, strengthening app design and responsive interface skills.</div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <div><span class="exp-role">Domain Web Dev Intern</span><br><span class="exp-org">Let's Gametech</span></div>
+        <div class="exp-date">Mar 2024</div>
+      </div>
+      <div class="exp-desc">Worked on game development, testing, debugging, and gameplay implementation.</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">// 04</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 01 · SECURE SYSTEMS</div>
+        <div class="proj-title">QR code based secure offline system</div>
+        <div class="proj-desc">A secure offline banking system enabling encrypted QR code-based transactions with user authentication — fast, reliable, and internet-independent digital payments.</div>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span>
+          <span class="chip">React.js</span><span class="chip">MySQL</span><span class="chip">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 02 · MARKETPLACE + AI</div>
+        <div class="proj-title">Smart millet marketplace &amp; farm management system</div>
+        <div class="proj-desc">An intelligent marketplace and farm management platform with secure authentication, crop management, AI-enabled recommendations, and online crop trading.</div>
+        <div class="stack">
+          <span class="chip">React.js</span><span class="chip">Spring Boot</span><span class="chip">Java</span>
+          <span class="chip">MySQL</span><span class="chip">CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">// 05</div>
+    <h2 class="section-title">Skills &amp; certifications</h2>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-cat">Technical</div>
+        <div class="skill-row">
+          <div class="skill-row-head"><span>Java</span><span>PROFICIENT</span></div>
+          <div class="skill-bar"><i style="width:70%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-head"><span>MySQL</span><span>PROFICIENT</span></div>
+          <div class="skill-bar"><i style="width:68%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-head"><span>HTML / CSS</span><span>WORKING</span></div>
+          <div class="skill-bar"><i style="width:75%"></i></div>
+        </div>
+        <div class="skill-cat" style="margin-top:24px;">Soft skills</div>
+        <ul class="cert-list">
+          <li>Communication</li>
+          <li>Leadership</li>
+          <li>Critical thinking</li>
+          <li>Problem solving</li>
+        </ul>
+      </div>
+      <div>
+        <div class="skill-cat">Certifications</div>
+        <ul class="cert-list">
+          <li>NPTEL Elite — Programming in Java (63%)</li>
+          <li>NPTEL Elite — Software Testing (57%)</li>
+          <li>Infosys SpringBoard — Java Foundation Certification</li>
+        </ul>
+        <div class="skill-cat" style="margin-top:24px;">Interests</div>
+        <ul class="cert-list">
+          <li>Database management (SQL, MySQL)</li>
+          <li>Web development (HTML, CSS, JS)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="eyebrow">// 06</div>
+    <h2 class="section-title">Academic achievements</h2>
+    <div class="ach-item">
+      <div class="ach-mark">PAPER</div>
+      <div class="ach-text">Presented a paper at Kongu Engineering College, Erode.</div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-mark">HACKATHON</div>
+      <div class="ach-text">Participant, Smart India Hackathon 2025 — internal round.</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <footer>
+      <div class="contact-title">Let's build something secure.</div>
+      <div class="contact-sub">Open to internships and entry-level opportunities in IT &amp; cybersecurity.</div>
+      <div class="contact-links">
+        <a class="btn btn-ghost" href="mailto:rajendranselvadharshini@gmail.com">rajendranselvadharshini@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+919345534268">+91 93455 34268</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/selvadharshini-r-839b07360/">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/selvadharshini26">GitHub</a>
+        <a class="btn btn-ghost" href="https://leetcode.com/u/selvadharshinii/">LeetCode</a>
+      </div>
+      <div class="foot-note">Thiruvandapuram, Palani, Dindigul — 624616</div>
+    </footer>
+  </section>
+
+</div>
+
+</body>
+</html>
